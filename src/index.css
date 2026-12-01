@@ -33,45 +33,65 @@ body {
   margin: 0;
 }
 
+/* 전체 배치 : 왼쪽 사이드바 + 오른쪽 본문 */
 .layout {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 24px;
-}
-
-/* 머리글, 메뉴 */
-.header {
   display: flex;
-  align-items: center;
-  gap: 32px;
-  border-bottom: 1px solid var(--border);
+  min-height: 100vh;
 }
 
-.header h1 {
+/* 사이드바, 메뉴 트리 */
+.sidebar {
+  position: sticky;
+  top: 0;
+  align-self: flex-start;
+  flex: 0 0 200px;
+  height: 100vh;
+  overflow-y: auto;
+  box-sizing: border-box;
+  padding: 0 12px;
+  border-right: 1px solid var(--border);
+  background: var(--bg-sub);
+}
+
+.sidebar h1 {
   font-size: 18px;
-  margin: 16px 0;
+  margin: 20px 8px 16px;
 }
 
-.header nav {
-  display: flex;
-  gap: 4px;
+.menu-group {
+  margin-bottom: 16px;
 }
 
-.header nav a {
+.menu-group h3 {
+  margin: 0 8px 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-sub);
+}
+
+.menu-group a {
+  display: block;
   padding: 6px 12px;
   border-radius: 6px;
-  color: var(--text-sub);
+  color: var(--text);
   text-decoration: none;
 }
 
-.header nav a.active {
+.menu-group a:hover {
+  background: var(--border);
+}
+
+.menu-group a.active {
   color: var(--accent);
-  background: var(--bg-sub);
+  background: var(--bg);
   font-weight: 600;
 }
 
 main {
-  padding: 24px 0;
+  flex: 1;
+  min-width: 0;
+  max-width: 1200px;
+  padding: 24px 32px;
 }
 
 h2 {

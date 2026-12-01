@@ -26,7 +26,7 @@
 # 폴더 구조
  - `src/api/` : API 호출 함수와 요청·응답 타입. 백엔드 업무 영역별 파일 (`stockPrice.ts` ↔ `price`, `marketEvent.ts` ↔ `calendar`)
    - `client.ts` : 공통 GET 함수(`getJson`), 빈 값 파라미터는 빼서 백엔드 기본값을 쓰게 함
- - `src/pages/` : 화면 컴포넌트 (`{업무명}Page.tsx`). 메뉴·라우트는 `src/App.tsx` 의 `MENUS` 와 `Routes` 에 함께 등록한다.
+ - `src/pages/` : 화면 컴포넌트 (`{업무명}Page.tsx`). 메뉴·라우트는 `src/App.tsx` 의 `MENU_GROUPS`(사이드바 메뉴 트리) 와 `Routes` 에 함께 등록한다.
  - `src/utils/format.ts` : 숫자·날짜 표시 형식 (억 단위, %, %p, 상승 빨강 / 하락 파랑)
  - `src/index.css` : 전체 스타일 (CSS 변수, 다크 모드 지원)
 

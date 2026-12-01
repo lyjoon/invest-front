@@ -10,7 +10,26 @@
 | 성과 집계 | `/performance` | `PerformancePage.tsx` | `GET /api/stock-prices/extract-histories/performance` | 수익률, 위험, 판정 기준 진행 막대 |
 | 증시일정 | `/market-events` | `MarketEventPage.tsx` | `GET /api/market-events`, `GET /api/market-events/buy-avoidance` | 매수 회피 카드 + 이벤트 표 (회피 기간에 걸린 행 강조) |
 
-* `/` 는 `/extract` 로 이동한다.
+* `/` 는 `/extract` 로 이동한다. (대시보드가 생기면 대시보드로 바꾼다)
+
+## 메뉴 트리 (왼쪽 사이드바, 2026-12-01)
+* "종목을 찾고 → 성과로 실증한다" 흐름으로 묶는다. 코드는 `src/App.tsx` 의 `MENU_GROUPS`.
+* 그룹은 화면에 보이는 묶음일 뿐이고 URL 에는 넣지 않는다. (`/extract` 등 지금 주소 유지)
+* 아직 없는 화면은 메뉴에 미리 넣지 않고, 만들 때 추가한다.
+* 종목 상세는 메뉴가 아니라, 표의 종목을 눌러 이동한다. (`/stocks/:종목코드` 예정)
+
+```
+대시보드                  (2차 예정, 첫 화면)
+종목 발굴
+  ├ 오늘의 추출 종목      /extract
+  └ 과매도 누적 수급      /oversold
+성과 검증
+  ├ 성과 집계             /performance
+  └ 추출 이력 목록        (2차 예정, 백엔드 API 필요)
+시장 일정
+  └ 증시일정              /market-events
+관리                      (3차 예정, 쓰기 기능 : 수집 실행, 반등 실증 종목)
+```
 
 ## 화면 계산 기준 (백엔드 스킬·문서에서 옮긴 것)
 * 과매도 누적 수급 : 백엔드 `/daily-report` 스킬(`../invest/.claude/skills/daily-report/report.js`)과 같은 기준
