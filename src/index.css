@@ -84,13 +84,6 @@ h2 {
   margin: 0 0 16px;
 }
 
-.footer {
-  border-top: 1px solid var(--border);
-  padding: 12px 0;
-  color: var(--text-sub);
-  font-size: 12px;
-}
-
 /* 조회 조건 */
 .search-form {
   display: flex;

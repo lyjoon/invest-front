@@ -37,8 +37,6 @@ export default function App() {
           <Route path="*" element={<ComingSoonPage title="없는 화면" />} />
         </Routes>
       </main>
-
-      <footer className="footer">투자 권유가 아니라 조건 검색 결과입니다.</footer>
     </div>
   )
 }

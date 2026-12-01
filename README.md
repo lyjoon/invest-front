@@ -25,5 +25,3 @@
 | 증시일정 | `/market-events` |
 
 상세 계획은 `.claude/docs/SCREENS.md`, 작업 규칙은 `CLAUDE.md` 를 참고하세요.
-
-※ 투자 권유가 아니라 조건 검색 결과입니다.
