@@ -142,7 +142,7 @@ export default function MarketEventPage() {
                 </td>
                 <td>{e.title}</td>
                 <td>
-                  <span className={`event-type ${e.country === 'US' ? 'us' : 'kr'}`}>{e.eventTypeName}</span>
+                  <span className="event-type">{e.eventTypeName}</span>
                 </td>
                 <td>{e.country}</td>
                 <td>{formatDay(e.eventDate)}</td>

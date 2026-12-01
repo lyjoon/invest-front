@@ -365,18 +365,13 @@ tbody tr.highlight {
   background: color-mix(in srgb, var(--warn) 8%, transparent);
 }
 
+/* 이벤트 종류 배지 : 뜻이 있는 색이 아니므로 회색 (국가는 옆 "국가" 열에 있음) */
 .event-type {
   padding: 2px 8px;
   border-radius: 10px;
   font-size: 12px;
-}
-
-.event-type.us {
-  background: rgba(37, 99, 235, 0.12);
-}
-
-.event-type.kr {
-  background: rgba(22, 163, 74, 0.12);
+  background: var(--bg-sub);
+  border: 1px solid var(--border);
 }
 
 .up {
