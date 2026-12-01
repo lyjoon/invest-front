@@ -70,42 +70,44 @@ export default function ExtractPage() {
           {data.length === 0 ? (
             <p>조건에 맞는 종목이 없습니다. (기준일자에 수집된 데이터가 있는지 확인하세요)</p>
           ) : (
-            <table>
-              <thead>
-                <tr>
-                  <th>#</th>
-                  <th>종목</th>
-                  <th className="num">종가</th>
-                  <th className="num">기간 등락률</th>
-                  <th className="num">RSI14</th>
-                  <th className="num">SLOW %K / %D</th>
-                  <th className="num">기간 수급(억)</th>
-                  <th className="num">기간 거래대금(억)</th>
-                  <th className="num">수급비율</th>
-                </tr>
-              </thead>
-              <tbody>
-                {data.map((item, index) => (
-                  <tr key={item.stockCode}>
-                    <td>{index + 1}</td>
-                    <td>
-                      {item.stockName} <span className="code">{item.stockCode}</span>
-                    </td>
-                    <td className="num">{formatNumber(item.closePrice)}</td>
-                    <td className={`num ${signClass(item.priceChangeRate)}`}>{formatPercent(item.priceChangeRate)}</td>
-                    <td className="num">{formatDecimal(item.rsi14)}</td>
-                    <td className="num">
-                      {formatDecimal(item.slowK)} / {formatDecimal(item.slowD)}
-                    </td>
-                    <td className={`num ${signClass(item.periodSupplyDemandIndex)}`}>
-                      {formatEok(item.periodSupplyDemandIndex)}
-                    </td>
-                    <td className="num">{formatEok(item.periodTradingAmount)}</td>
-                    <td className={`num ${signClass(item.supplyDemandRatio)}`}>{formatPercent(item.supplyDemandRatio)}</td>
+            <div className="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>종목</th>
+                    <th className="num">종가</th>
+                    <th className="num">기간 등락률</th>
+                    <th className="num">RSI14</th>
+                    <th className="num">SLOW %K / %D</th>
+                    <th className="num">기간 수급(억)</th>
+                    <th className="num">기간 거래대금(억)</th>
+                    <th className="num">수급비율</th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  {data.map((item, index) => (
+                    <tr key={item.stockCode}>
+                      <td>{index + 1}</td>
+                      <td>
+                        {item.stockName} <span className="code">{item.stockCode}</span>
+                      </td>
+                      <td className="num">{formatNumber(item.closePrice)}</td>
+                      <td className={`num ${signClass(item.priceChangeRate)}`}>{formatPercent(item.priceChangeRate)}</td>
+                      <td className="num">{formatDecimal(item.rsi14)}</td>
+                      <td className="num">
+                        {formatDecimal(item.slowK)} / {formatDecimal(item.slowD)}
+                      </td>
+                      <td className={`num ${signClass(item.periodSupplyDemandIndex)}`}>
+                        {formatEok(item.periodSupplyDemandIndex)}
+                      </td>
+                      <td className="num">{formatEok(item.periodTradingAmount)}</td>
+                      <td className={`num ${signClass(item.supplyDemandRatio)}`}>{formatPercent(item.supplyDemandRatio)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           )}
         </>
       )}

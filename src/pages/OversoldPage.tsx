@@ -140,45 +140,47 @@ function BandTable({ band, topN }: { band: Band; topN: number }) {
         {shown.length < band.rows.length && <span className="code"> 중 상위 {shown.length}종목</span>}
       </h3>
       {band.rows.length > 0 && (
-        <table>
-          <thead>
-            <tr>
-              <th>종목</th>
-              <th>시장</th>
-              <th className="num">종가</th>
-              <th className="num">매수세 평균단가</th>
-              <th className="num">괴리율</th>
-              <th className="num">기간 등락률</th>
-              <th className="num">RSI14</th>
-              <th className="num">누적 수급(억)</th>
-              <th className="num">거래대금 대비</th>
-              <th className="num">시총 대비</th>
-              <th className="num">시가총액(억)</th>
-            </tr>
-          </thead>
-          <tbody>
-            {shown.map((r) => (
-              <tr key={r.stockCode}>
-                <td>
-                  {r.stockName} <span className="code">{r.stockCode}</span>
-                </td>
-                <td>{r.marketName ?? '-'}</td>
-                <td className="num">{formatNumber(r.closePrice)}</td>
-                <td className="num">{formatNumber(r.buyAveragePrice)}</td>
-                <td className={`num ${signClass(r.buyAveragePriceGapRate)}`}>{formatPercent(r.buyAveragePriceGapRate)}</td>
-                <td className={`num ${signClass(r.priceChangeRate)}`}>{formatPercent(r.priceChangeRate)}</td>
-                <td className="num">
-                  {r.rsi14 <= OVERSOLD_RSI && <span className="star">★ </span>}
-                  {formatDecimal(r.rsi14)}
-                </td>
-                <td className="num">{formatEok(r.periodSupplyDemandIndex)}</td>
-                <td className="num">{formatPercent(r.supplyDemandRatio)}</td>
-                <td className="num">{r.marketCapRatio == null ? '-' : `${r.marketCapRatio.toFixed(3)}%`}</td>
-                <td className="num">{formatNumber(Math.round(r.marketCap / EOK))}</td>
+        <div className="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>종목</th>
+                <th>시장</th>
+                <th className="num">종가</th>
+                <th className="num">매수세 평균단가</th>
+                <th className="num">괴리율</th>
+                <th className="num">기간 등락률</th>
+                <th className="num">RSI14</th>
+                <th className="num">누적 수급(억)</th>
+                <th className="num">거래대금 대비</th>
+                <th className="num">시총 대비</th>
+                <th className="num">시가총액(억)</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {shown.map((r) => (
+                <tr key={r.stockCode}>
+                  <td>
+                    {r.stockName} <span className="code">{r.stockCode}</span>
+                  </td>
+                  <td>{r.marketName ?? '-'}</td>
+                  <td className="num">{formatNumber(r.closePrice)}</td>
+                  <td className="num">{formatNumber(r.buyAveragePrice)}</td>
+                  <td className={`num ${signClass(r.buyAveragePriceGapRate)}`}>{formatPercent(r.buyAveragePriceGapRate)}</td>
+                  <td className={`num ${signClass(r.priceChangeRate)}`}>{formatPercent(r.priceChangeRate)}</td>
+                  <td className="num">
+                    {r.rsi14 <= OVERSOLD_RSI && <span className="star">★ </span>}
+                    {formatDecimal(r.rsi14)}
+                  </td>
+                  <td className="num">{formatEok(r.periodSupplyDemandIndex)}</td>
+                  <td className="num">{formatPercent(r.supplyDemandRatio)}</td>
+                  <td className="num">{r.marketCapRatio == null ? '-' : `${r.marketCapRatio.toFixed(3)}%`}</td>
+                  <td className="num">{formatNumber(Math.round(r.marketCap / EOK))}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
     </div>
   )

@@ -123,80 +123,84 @@ export default function PerformancePage() {
 
 function ReturnTable({ rows }: { rows: StockPriceExtractHistoryPerformanceDto[] }) {
   return (
-    <table className="block">
-      <thead>
-        <tr>
-          <th>신호</th>
-          <th className="num">건수 (신호일 수)</th>
-          {PERIODS.map((p) => (
-            <th key={p.label} colSpan={2} className="num">
-              {p.label} 평균 / 비교 대상 대비
-            </th>
-          ))}
-        </tr>
-      </thead>
-      <tbody>
-        {rows.map((r) => (
-          <tr key={r.signalType}>
-            <td>
-              <strong>{r.signalType}</strong> <span className="code">{r.description}</span>
-            </td>
-            <td className="num">
-              {formatNumber(r.signalCount)} ({r.signalDays})
-            </td>
-            {PERIODS.map((p) => {
-              const count = r[p.count]
-              return [
-                <td key={`${p.label}-avg`} className="num">
-                  {count > 0 ? (
-                    <>
-                      <span className={signClass(r[p.avg])}>{formatSignedPercent(r[p.avg])}</span>{' '}
-                      <span className="code">
-                        ({formatPercent(r[p.win])}, {formatNumber(count)})
-                      </span>
-                    </>
-                  ) : (
-                    '-'
-                  )}
-                </td>,
-                <td key={`${p.label}-excess`} className={`num ${signClass(r[p.excess])}`}>
-                  <strong>{formatSignedPoint(r[p.excess])}</strong>
-                </td>,
-              ]
-            })}
+    <div className="table-wrap">
+      <table className="block">
+        <thead>
+          <tr>
+            <th>신호</th>
+            <th className="num">건수 (신호일 수)</th>
+            {PERIODS.map((p) => (
+              <th key={p.label} colSpan={2} className="num">
+                {p.label} 평균 / 비교 대상 대비
+              </th>
+            ))}
           </tr>
-        ))}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr key={r.signalType}>
+              <td>
+                <strong>{r.signalType}</strong> <span className="code">{r.description}</span>
+              </td>
+              <td className="num">
+                {formatNumber(r.signalCount)} ({r.signalDays})
+              </td>
+              {PERIODS.map((p) => {
+                const count = r[p.count]
+                return [
+                  <td key={`${p.label}-avg`} className="num">
+                    {count > 0 ? (
+                      <>
+                        <span className={signClass(r[p.avg])}>{formatSignedPercent(r[p.avg])}</span>{' '}
+                        <span className="code">
+                          ({formatPercent(r[p.win])}, {formatNumber(count)})
+                        </span>
+                      </>
+                    ) : (
+                      '-'
+                    )}
+                  </td>,
+                  <td key={`${p.label}-excess`} className={`num ${signClass(r[p.excess])}`}>
+                    <strong>{formatSignedPoint(r[p.excess])}</strong>
+                  </td>,
+                ]
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   )
 }
 
 function RiskTable({ rows }: { rows: StockPriceExtractHistoryPerformanceDto[] }) {
   return (
-    <table className="block">
-      <thead>
-        <tr>
-          <th>신호</th>
-          <th className="num">계산 완료</th>
-          <th className="num">평균 최대 하락</th>
-          <th className="num">평균 최대 상승</th>
-          <th className="num">+10% 달성률</th>
-        </tr>
-      </thead>
-      <tbody>
-        {rows.map((r) => (
-          <tr key={r.signalType}>
-            <td>
-              <strong>{r.signalType}</strong>
-            </td>
-            <td className="num">{formatNumber(r.evaluatedCount)}</td>
-            <td className={`num ${signClass(r.averageMaxDrawdown20d)}`}>{formatSignedPercent(r.averageMaxDrawdown20d)}</td>
-            <td className={`num ${signClass(r.averageMaxRise20d)}`}>{formatSignedPercent(r.averageMaxRise20d)}</td>
-            <td className="num">{formatPercent(r.targetHitRate)}</td>
+    <div className="table-wrap">
+      <table className="block">
+        <thead>
+          <tr>
+            <th>신호</th>
+            <th className="num">계산 완료</th>
+            <th className="num">평균 최대 하락</th>
+            <th className="num">평균 최대 상승</th>
+            <th className="num">+10% 달성률</th>
           </tr>
-        ))}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr key={r.signalType}>
+              <td>
+                <strong>{r.signalType}</strong>
+              </td>
+              <td className="num">{formatNumber(r.evaluatedCount)}</td>
+              <td className={`num ${signClass(r.averageMaxDrawdown20d)}`}>{formatSignedPercent(r.averageMaxDrawdown20d)}</td>
+              <td className={`num ${signClass(r.averageMaxRise20d)}`}>{formatSignedPercent(r.averageMaxRise20d)}</td>
+              <td className="num">{formatPercent(r.targetHitRate)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
   )
 }
 

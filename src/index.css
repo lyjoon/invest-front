@@ -130,7 +130,7 @@ body {
 main {
   flex: 1;
   min-width: 0;
-  max-width: 1200px;
+  max-width: 1600px;
   padding: 24px 32px;
 }
 
@@ -224,6 +224,11 @@ h2 {
 }
 
 /* 표 */
+/* 표가 본문보다 넓으면 표 영역만 가로 스크롤 (제목·조회 조건은 그대로) */
+.table-wrap {
+  overflow-x: auto;
+}
+
 table {
   width: 100%;
   border-collapse: collapse;

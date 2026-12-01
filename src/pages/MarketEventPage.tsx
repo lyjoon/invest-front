@@ -118,40 +118,42 @@ export default function MarketEventPage() {
       {events.isError && <p className="error">{events.error.message}</p>}
       {events.data && events.data.length === 0 && <p>기간 안에 등록된 이벤트가 없습니다.</p>}
       {events.data && events.data.length > 0 && (
-        <table>
-          <thead>
-            <tr>
-              <th>국내 반영일</th>
-              <th>매수 회피 기간</th>
-              <th>이벤트</th>
-              <th>종류</th>
-              <th>국가</th>
-              <th>이벤트 기준일 (현지)</th>
-              <th>발표 일시 (한국)</th>
-              <th>등록 방식</th>
-            </tr>
-          </thead>
-          <tbody>
-            {events.data.map((e) => (
-              <tr key={e.id} className={isAvoiding(e, baseDate) ? 'highlight' : ''}>
-                <td>
-                  <strong>{formatDay(e.effectDate)}</strong>
-                </td>
-                <td>
-                  {formatDay(e.avoidStartDate)} ~ <span className="code">({e.avoidDays}거래일)</span>
-                </td>
-                <td>{e.title}</td>
-                <td>
-                  <span className="event-type">{e.eventTypeName}</span>
-                </td>
-                <td>{e.country}</td>
-                <td>{formatDay(e.eventDate)}</td>
-                <td>{formatDateTime(e.announceAt)}</td>
-                <td className="code">{e.source === 'MANUAL' ? '수기' : '규칙'}</td>
+        <div className="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>국내 반영일</th>
+                <th>매수 회피 기간</th>
+                <th>이벤트</th>
+                <th>종류</th>
+                <th>국가</th>
+                <th>이벤트 기준일 (현지)</th>
+                <th>발표 일시 (한국)</th>
+                <th>등록 방식</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {events.data.map((e) => (
+                <tr key={e.id} className={isAvoiding(e, baseDate) ? 'highlight' : ''}>
+                  <td>
+                    <strong>{formatDay(e.effectDate)}</strong>
+                  </td>
+                  <td>
+                    {formatDay(e.avoidStartDate)} ~ <span className="code">({e.avoidDays}거래일)</span>
+                  </td>
+                  <td>{e.title}</td>
+                  <td>
+                    <span className="event-type">{e.eventTypeName}</span>
+                  </td>
+                  <td>{e.country}</td>
+                  <td>{formatDay(e.eventDate)}</td>
+                  <td>{formatDateTime(e.announceAt)}</td>
+                  <td className="code">{e.source === 'MANUAL' ? '수기' : '규칙'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
     </section>
   )
